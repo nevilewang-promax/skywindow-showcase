@@ -1,6 +1,7 @@
 # Sources and reuse
 
 - The enclosure meshes, CAD view, concept image, aircraft art, city illustrations and weather art are project assets. The visual collection includes generated artwork. The concept is an illustration of the design intent.
+- The four [wall-mounted visualizations](showcase/) are based on photographs of the working prototype. The wall setting is simulated.
 - The four photographs in [device](device/) show the physical prototype and its original screen content. The flight photographs include an airline mark displayed on the device. Standalone logo assets are excluded.
 - The mobile screenshot comes from the running synthetic feed. The flight card, London postcard and hourly report were exported from Go rendering tests.
 - Airport locations are rounded public reference points. The destination collection includes coordinates derived from [OurAirports](https://ourairports.com/data/). Airline names and identifiers support matching. No airline logo files are bundled. The renderer accepts optional, locally supplied artwork under [design/airlines/mono](../design/airlines/mono/).

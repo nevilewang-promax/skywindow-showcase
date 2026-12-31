@@ -5,8 +5,8 @@ A real-time flight tracking display built around a repurposed Kindle Paperwhite.
 [Run the demo](#quick-start) · [How it works](#architecture) · [Enclosure files](hardware/) · [Portfolio](https://nevilewang-promax.github.io/)
 
 <p align="center">
-  <img src="docs/device/flight.jpg" width="420" alt="Handheld SkyWindow displaying flight AY927 from Helsinki to Stavanger on a Kindle in its ivory enclosure">
-  <br><em>The physical build displaying AY927 from Helsinki to Stavanger.</em>
+  <img src="docs/showcase/skywindow.png" width="800" alt="Ivory SkyWindow on a sunlit wall displaying a flight from Helsinki to Stavanger">
+  <br><em>Wall-mounted visualization based on a photograph of the working prototype. <a href="#on-the-kindle">See the original photos</a>.</em>
 </p>
 
 ## Why I built it
@@ -14,6 +14,12 @@ A real-time flight tracking display built around a repurposed Kindle Paperwhite.
 When I hear a plane overhead, I want to know where it is going before it disappears. I had a spare Kindle and a question about interaction design. Could a flight tracker answer that question without making me open a map or pick a dot?
 
 I built a Go service that picks one aircraft, estimates its closest pass and draws a boarding pass for the reader. A phone handles search and settings. Between flights, the screen rotates through recent sightings, weather, illustrated destinations and activity reports.
+
+| Flight tracking | Weather and clock | Monthly report |
+| :---: | :---: | :---: |
+| ![Visualization of the AY927 flight card](docs/showcase/flight.png) | ![Visualization of the idle clock and weather](docs/showcase/weather.png) | ![Visualization of the monthly flight histogram](docs/showcase/monthly-report.png) |
+
+*These three wall views are based on photographs of the device.*
 
 ## Quick start
 
@@ -33,9 +39,9 @@ If the port is occupied, append `-port 8090` and use that port in the URL. Stop 
 
 ## On the Kindle
 
-| Printed enclosure | Weather and clock | Monthly flight activity |
-| :---: | :---: | :---: |
-| ![Angled view of the printed rim and recessed screen](docs/device/angle.jpg) | ![Kindle displaying a clock and an illustrated weather scene](docs/device/weather.jpg) | ![Kindle showing a monthly report with hourly traffic bars](docs/device/monthly.jpg) |
+| Flight card | Printed enclosure | Weather and clock | Monthly flight activity |
+| :---: | :---: | :---: | :---: |
+| ![Handheld prototype showing AY927 from Helsinki to Stavanger](docs/device/flight.jpg) | ![Angled view of the printed rim and recessed screen](docs/device/angle.jpg) | ![Kindle displaying a clock and an illustrated weather scene](docs/device/weather.jpg) | ![Kindle showing a monthly report with hourly traffic bars](docs/device/monthly.jpg) |
 
 These are photographs of the working device. The monthly figures describe sightings recorded by this installation. The public demo uses a separate synthetic feed.
 
