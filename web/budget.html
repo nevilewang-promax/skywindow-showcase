@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API budget · SkyWindow</title>
+<meta name="theme-color" content="#111820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SkyWindow">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/control.css">
+<link rel="stylesheet" href="/budget.css">
+<script defer src="/budget.js"></script>
+</head>
+<body>
+<main>
+<header><a href="/">‹ Controls</a><button id="refresh">Refresh</button></header>
+<section class="sky">
+<h1>API budget</h1>
+<p>These local request limits may differ from actual provider quotas.</p>
+<div class="between"><span id="reset">Reading budget…</span><button id="edit" disabled>Edit limits</button></div>
+</section>
+<div role="alert" id="error"></div>
+<div role="status" id="notice"></div>
+<div class="between heading"><h3>Usage today</h3><small id="updated"></small></div>
+<div id="sources"></div>
+<details class="card">
+<summary>How is usage calculated?</summary>
+<p>Instances sharing this database count requests before sending them. Timeouts, failures and 429 responses count. Cache hits, blocked requests and other tools do not.</p>
+<p>The estimate uses the last 15 minutes. It requires three requests and is hidden during pauses, cooldowns or when the budget should last all day. Early estimates may be optimistic.</p>
+<p>Polling slows above 80% if usage is ahead of the clock. Exhausted sources wait for a reset or a higher limit. Provider cooldowns persist across midnight.</p>
+</details>
+</main>
+<template id="source">
+<article class="card">
+<div class="between"><b class="name"></b><span class="badge"></span></div>
+<small class="purpose"></small>
+<div class="between usage"><span class="amount"></span><b class="remaining"></b></div>
+<progress></progress>
+<div class="between forecast"><span class="estimate"></span><span class="percent"></span></div>
+<div class="wait"></div>
+<details><summary>Request details</summary>
+<dl><dt>Last 15 min</dt><dd class="recent"></dd>
+<dt>Last request</dt><dd class="last"></dd>
+<dt>Minimum interval</dt><dd class="gap"></dd>
+<dt>Earliest retry</dt><dd class="retry"></dd></dl>
+</details>
+</article>
+</template>
+<dialog aria-labelledby="title">
+<form id="limits" novalidate>
+<header><b id="title">Daily limits</b><button type="button" id="cancel">Cancel</button></header>
+<small>Enter 0 to pause or a positive limit to resume. Lowering a limit preserves usage.</small>
+<div id="inputs"></div>
+<p class="warning">Changes affect every instance sharing this budget database.</p>
+<div id="changes"></div>
+<div id="problem" role="alert"></div>
+<button class="primary" id="save" disabled>Save limits</button>
+</form>
+</dialog>
+</body></html>

@@ -1,0 +1,236 @@
+{
+  "FIN": {
+    "names": ["Finnair", "Finnair Oyj", "Finnair Norra", "Norra", "Nordic Regional Airlines"],
+    "contains": ["FINNAIR", "NORRA", "NORDICREGIONAL"],
+    "icao": ["FIN", "FCM"],
+    "iata": ["AY", "N7"]
+  },
+  "DLH": {
+    "names": ["Lufthansa", "Deutsche Lufthansa", "Lufthansa City", "Lufthansa City Airlines", "Lufthansa CityLine", "Lufthansa Cargo"],
+    "contains": ["LUFTHANSA"],
+    "icao": ["DLH", "CLH", "VLX", "GEC"],
+    "iata": ["LH", "VL", "CL"]
+  },
+  "NAX": {
+    "names": ["Norwegian", "Norwegian Air Shuttle", "Norwegian Air Sweden", "Norwegian Air International"],
+    "contains": ["NORWEGIAN"],
+    "icao": ["NAX", "NSZ", "NOZ", "IBK"],
+    "iata": ["DY", "D8"]
+  },
+  "SAS": {
+    "names": ["SAS", "Scandinavian Airlines", "Scandinavian Airlines System", "SAS Connect", "SAS Link", "SAS Ireland"],
+    "contains": ["SCANDINAVIANAIRLINES", "SASCONNECT", "SASLINK", "SASIRELAND"],
+    "icao": ["SAS", "SZS", "SVS"],
+    "iata": ["SK"]
+  },
+  "BTI": {
+    "names": ["airBaltic", "Air Baltic"],
+    "contains": ["AIRBALTIC"],
+    "icao": ["BTI"],
+    "iata": ["BT"]
+  },
+  "KLM": {
+    "names": ["KLM", "KLM Royal Dutch Airlines", "KLM Cityhopper"],
+    "contains": ["KLM", "ROYALDUTCH"],
+    "icao": ["KLM", "KLC"],
+    "iata": ["KL", "WA"]
+  },
+  "AFR": {
+    "names": ["Air France", "Air France Hop", "HOP!"],
+    "contains": ["AIRFRANCE"],
+    "icao": ["AFR", "HOP"],
+    "iata": ["AF", "A5"]
+  },
+  "BAW": {
+    "names": ["British Airways", "BA CityFlyer", "BA Euroflyer", "British Airways Shuttle"],
+    "contains": ["BRITISHAIRWAYS", "BACITYFLYER", "BAEUROFLYER"],
+    "icao": ["BAW", "CFE", "EFW", "SHT"],
+    "iata": ["BA", "CJ"]
+  },
+  "RYR": {
+    "names": ["Ryanair", "Ryanair UK", "Ryanair Sun", "Malta Air", "Lauda Europe", "Buzz"],
+    "contains": ["RYANAIR", "MALTAAIR", "LAUDAEUROPE"],
+    "icao": ["RYR", "RUK", "RYS", "MAY", "LDA"],
+    "iata": ["FR", "RK", "RR"]
+  },
+  "THY": {
+    "names": ["Turkish Airlines", "Turkish Cargo", "Turk Hava Yollari"],
+    "contains": ["TURKISHAIRLINES", "TURKISHCARGO"],
+    "icao": ["THY"],
+    "iata": ["TK"]
+  },
+  "QTR": {
+    "names": ["Qatar Airways", "Qatar Airways Cargo", "Qatar Executive"],
+    "contains": ["QATARAIRWAYS", "QATAREXECUTIVE"],
+    "icao": ["QTR", "QQE"],
+    "iata": ["QR"]
+  },
+  "JAL": {
+    "names": ["Japan Airlines", "J-Air", "Japan Transocean Air", "Japan Air Commuter", "Hokkaido Air System"],
+    "contains": ["JAPANAIRLINES", "JAPANTRANSOCEAN", "JAPANAIRCOMMUTER"],
+    "icao": ["JAL", "JLJ", "JTA", "JAC", "HAC"],
+    "iata": ["JL", "NU", "JC"]
+  },
+  "ANA": {
+    "names": ["All Nippon Airways", "ANA", "ANA Wings", "Air Japan"],
+    "contains": ["ALLNIPPON", "ANAWINGS", "AIRJAPAN"],
+    "icao": ["ANA", "AKX", "AJX"],
+    "iata": ["NH", "NQ"]
+  },
+  "DKH": {
+    "names": ["Juneyao Air", "Juneyao Airlines"],
+    "contains": ["JUNEYAO"],
+    "icao": ["DKH"],
+    "iata": ["HO"]
+  },
+  "CCA": {
+    "names": ["Air China", "Air China Cargo"],
+    "contains": ["AIRCHINA"],
+    "icao": ["CCA", "CAO"],
+    "iata": ["CA"]
+  },
+  "CSN": {
+    "names": ["China Southern", "China Southern Airlines", "China Southern Cargo"],
+    "contains": ["CHINASOUTHERN"],
+    "icao": ["CSN", "CSG"],
+    "iata": ["CZ"]
+  },
+  "CES": {
+    "names": ["China Eastern", "China Eastern Airlines", "Shanghai Airlines"],
+    "contains": ["CHINAEASTERN"],
+    "icao": ["CES", "CSH"],
+    "iata": ["MU", "FM"]
+  },
+  "CHH": {
+    "names": ["Hainan Airlines"],
+    "contains": ["HAINANAIRLINES"],
+    "icao": ["CHH"],
+    "iata": ["HU"]
+  },
+  "CBJ": {
+    "names": ["Beijing Capital Airlines", "Capital Airlines"],
+    "contains": ["CAPITALAIRLINES"],
+    "icao": ["CBJ"],
+    "iata": ["JD"]
+  },
+  "CDG": {
+    "names": ["Shandong Airlines"],
+    "contains": ["SHANDONGAIRLINES"],
+    "icao": ["CDG"],
+    "iata": ["SC"]
+  },
+  "CPA": {
+    "names": ["Cathay Pacific", "Cathay Pacific Airways"],
+    "contains": ["CATHAYPACIFIC"],
+    "icao": ["CPA"],
+    "iata": ["CX"]
+  },
+  "CQH": {
+    "names": ["Spring Airlines"],
+    "contains": ["SPRINGAIRLINES"],
+    "icao": ["CQH"],
+    "iata": ["9C"]
+  },
+  "CSC": {
+    "names": ["Sichuan Airlines"],
+    "contains": ["SICHUANAIRLINES"],
+    "icao": ["CSC"],
+    "iata": ["3U"]
+  },
+  "CSZ": {
+    "names": ["Shenzhen Airlines"],
+    "contains": ["SHENZHENAIRLINES"],
+    "icao": ["CSZ"],
+    "iata": ["ZH"]
+  },
+  "CUA": {
+    "names": ["China United Airlines"],
+    "contains": ["CHINAUNITEDAIRLINES"],
+    "icao": ["CUA"],
+    "iata": ["KN"]
+  },
+  "CXA": {
+    "names": ["XiamenAir", "Xiamen Airlines"],
+    "contains": ["XIAMENAIR"],
+    "icao": ["CXA"],
+    "iata": ["MF"]
+  },
+  "AAL": {
+    "names": ["American Airlines", "American Eagle", "Envoy Air", "PSA Airlines", "Piedmont Airlines"],
+    "contains": ["AMERICANAIRLINES", "AMERICANEAGLE"],
+    "icao": ["AAL", "ENY", "JIA", "PDT"],
+    "iata": ["AA"]
+  },
+  "DAL": {
+    "names": ["Delta Air Lines", "Delta", "Delta Connection", "Endeavor Air"],
+    "contains": ["DELTAAIRLINES", "DELTACONNECTION"],
+    "icao": ["DAL", "EDV"],
+    "iata": ["DL"]
+  },
+  "AEE": {
+    "names": ["Aegean Airlines", "Olympic Air"],
+    "contains": ["AEGEANAIRLINES", "OLYMPICAIR"],
+    "icao": ["AEE", "OAL"],
+    "iata": ["A3", "OA"]
+  },
+  "AUA": {
+    "names": ["Austrian Airlines", "Austrian"],
+    "contains": ["AUSTRIANAIRLINES"],
+    "icao": ["AUA"],
+    "iata": ["OS"]
+  },
+  "BEL": {
+    "names": ["Brussels Airlines"],
+    "contains": ["BRUSSELSAIRLINES"],
+    "icao": ["BEL"],
+    "iata": ["SN"]
+  },
+  "IBE": {
+    "names": ["Iberia", "Iberia Express", "Iberia Regional", "Air Nostrum"],
+    "contains": ["IBERIA", "AIRNOSTRUM"],
+    "icao": ["IBE", "IBS", "ANE"],
+    "iata": ["IB", "I2", "YW"]
+  },
+  "KAL": {
+    "names": ["Korean Air"],
+    "contains": ["KOREANAIR"],
+    "icao": ["KAL"],
+    "iata": ["KE"]
+  },
+  "KQA": {
+    "names": ["Kenya Airways"],
+    "contains": ["KENYAAIRWAYS"],
+    "icao": ["KQA"],
+    "iata": ["KQ"]
+  },
+  "LOT": {
+    "names": ["LOT Polish Airlines", "LOT"],
+    "contains": ["LOTPOLISH"],
+    "icao": ["LOT"],
+    "iata": ["LO"]
+  },
+  "QFA": {
+    "names": ["Qantas", "Qantas Airways", "QantasLink"],
+    "contains": ["QANTAS"],
+    "icao": ["QFA", "QLK", "NWK", "EAQ", "SSQ"],
+    "iata": ["QF"]
+  },
+  "SIA": {
+    "names": ["Singapore Airlines"],
+    "contains": ["SINGAPOREAIRLINES"],
+    "icao": ["SIA"],
+    "iata": ["SQ"]
+  },
+  "SWR": {
+    "names": ["Swiss International Air Lines", "SWISS", "Swiss Global Air Lines"],
+    "contains": ["SWISSINTERNATIONAL", "SWISSGLOBAL"],
+    "icao": ["SWR", "SWU"],
+    "iata": ["LX"]
+  },
+  "TAP": {
+    "names": ["TAP Air Portugal", "TAP Portugal", "TAP Express", "Portugalia"],
+    "contains": ["TAPAIRPORTUGAL", "TAPPORTUGAL", "TAPEXPRESS", "PORTUGALIA"],
+    "icao": ["TAP", "PGA"],
+    "iata": ["TP", "NI"]
+  }
+}

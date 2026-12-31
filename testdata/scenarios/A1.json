@@ -1,0 +1,27 @@
+{
+  "now":"2026-06-15T09:00:00Z",
+  "home":{"latitude":0,"longitude":0,"timezone":"Europe/Helsinki","viewBearingDeg":283},
+  "config":{"radiusKm":8,"maxAgeSec":30},
+  "mode":"auto",
+  "feed":"ok",
+  "observations":[
+    {
+      "aircraftId":"mock-a",
+      "flightId":null,
+      "callsign":"FIN1337",
+      "latitude":0.0216,
+      "longitude":0,
+      "positionAt":"2026-06-15T08:59:55Z",
+      "onGround":false,
+      "altitudeM":3280,
+      "relativeHeightM":null,
+      "speedKmh":412,
+      "groundTrackDeg":13,
+      "aircraftType":"Airbus A321",
+      "flightNo":"AY1337",
+      "airline":"Finnair",
+      "origin":{"code":"HEL","city":"Helsinki"},
+      "destination":{"code":"LHR","city":"London"}
+    }
+  ]
+}

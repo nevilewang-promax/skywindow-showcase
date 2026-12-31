@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyWindow · Flight control</title>
+<meta name="theme-color" content="#111820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SkyWindow">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/control.css">
+<script defer src="/control.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="plane" d="M22 0Q21 -2 16 -2.4L6 -2.6 -5 -18 -9 -18 -4 -2.6 -15 -2 -19 -7 -21 -7 -20 0 -21 7 -19 7 -15 2 -4 2.6 -9 18 -5 18 6 2.6 16 2.4Q21 2 22 0"/>
+<symbol id="radar-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 8-8"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
+</defs></svg>
+<main>
+<header>
+<h1><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#111820"/><rect x="25" y="13" width="50" height="74" rx="25" fill="#F5F3EE"/><circle cx="50" cy="31" r="6.5" fill="#E8834A"/><path d="M24 60 L57 51 L63.5 43 L67.2 43 L63.2 52.8 L27.5 76 Z" fill="#111820"/></svg>SkyWindow</h1>
+<button id="preview"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>Preview</button>
+</header>
+<section class="sky">
+<svg class="scene" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102c50"/><stop offset=".54" stop-color="#36648a"/><stop offset=".86" stop-color="#ffb38b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffc38d" stop-opacity=".85"/><stop offset="1" stop-color="#ff9e7a" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#102e50"/><stop offset="1" stop-color="#102e50" stop-opacity="0"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H360V200H0z"/>
+<circle cx="298" cy="150" r="110" fill="url(#glow)"/>
+<circle cx="298" cy="150" r="28" fill="#ffdb9d"/>
+<path fill="#876d79" d="M0 139L160 123 206 151 245 133 278 151 312 143 337 126 360 134V200H0"/>
+<path fill="#405574" d="M0 126L90 135 137 129 209 165 235 151 267 160 311 154 342 140 360 143V200H0"/>
+<path fill="#193853" d="M0 155L80 146 157 166 225 160 273 177 315 164 360 153V200H0"/>
+<path fill="#102c46" d="M0 163L160 177 220 171 290 187 360 169V200H0"/>
+<path fill="url(#shade)" d="M0 0H265V200H0z"/>
+<g fill="white" opacity=".65"><circle cx="198" cy="30" r="1"/><circle cx="257" cy="47" r="1"/><circle cx="236" cy="21" r=".7"/><circle cx="331" cy="36" r="1"/><circle cx="344" cy="92" r=".8"/></g>
+<path d="M158 177Q186 109 274 82" stroke="white" stroke-dasharray="4 5" opacity=".68" fill="none"/>
+<use href="#plane" transform="translate(301 73) rotate(-18) scale(1.13)" fill="white"/>
+</svg>
+<div class="copy">
+<div class="line"><span id="source">Connecting</span><span id="status"></span><a id="fr24" target="_blank" rel="noopener" hidden>FR24 ↗</a></div>
+<h2 id="flight">—</h2>
+<div id="route"></div>
+<small id="time"></small>
+</div>
+<div id="radar" class="radar-bar" hidden>
+<span class="radar-left"><span id="radarPhase" class="radar-phase"></span><span id="radarDir" class="radar-dir"></span></span>
+<span id="radarMeta" class="radar-meta"></span>
+</div>
+<div class="metrics">
+<div>Distance<strong id="distance">—</strong></div>
+<div>Altitude<strong id="height">—</strong></div>
+<div>Speed<strong id="speed">—</strong></div>
+</div>
+</section>
+<div id="connection" role="alert"></div><div id="feed"></div>
+<section id="demo">
+<h3>Display mode</h3>
+<div class="tabs">
+<button id="auto"><svg class="icon"><use href="#radar-icon"/></svg>Auto</button>
+<button id="track"><svg class="icon"><use href="#target"/></svg>Track</button>
+</div>
+<form id="search" class="card" hidden>
+<label>Flight or callsign<input name="flightNo" required placeholder="AY1337" autocapitalize="characters"></label>
+<label>Origin (optional)<input name="origin" placeholder="HEL" maxlength="3"></label>
+<button class="primary">Find flight</button>
+<small id="searchHint">Try AY1337 to choose a flight, or SK1898 for a single match.</small>
+<div id="options"></div>
+</form>
+<div id="actionError" role="alert"></div>
+</section>
+<p id="live" hidden>Live routes are inferred from callsigns and may differ from the schedule. Positions by <a href="https://adsb.fi/">adsb.fi</a>, routes by <a href="https://www.adsbdb.com/">ADSBDB</a>. Airport weather by <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, rounded values and translated weather codes).</p>
+<section class="examples" id="examples" hidden>
+  <h3>Sample screens</h3>
+  <div><a href="/samples/london.png" target="_blank" rel="noopener">London postcard ↗</a>
+  <a href="/samples/day.png" target="_blank" rel="noopener">Daily report ↗</a></div>
+</section>
+<details id="today" class="card today-card">
+<summary><span class="today-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Aircraft today</span><span id="todayCount" class="today-count">0 aircraft</span></summary>
+<p id="dailyStats" aria-live="polite"></p>
+<div id="todayList"><p class="today-empty">Loading…</p></div>
+</details>
+<details id="unlisted" class="card today-card">
+<summary><span class="today-head">Missing postcards</span><span class="today-count">Last 30 days</span></summary>
+<p>Counts aircraft with a known destination in Auto range. Refreshing does not add sightings.</p>
+<div id="unlistedList" aria-live="polite"></div>
+</details>
+<details id="device" class="card today-card">
+<summary><span class="today-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M10 18h4"/></svg>Kindle</span><span class="today-count" id="deviceState">Checking…</span></summary>
+<dl class="device-grid">
+<div><dt>Battery</dt><dd id="battery">—</dd></div>
+<div><dt>Power</dt><dd id="charging">—</dd></div>
+<div><dt>Wi-Fi</dt><dd id="signal">—</dd></div>
+<div><dt>Uptime</dt><dd id="uptime">—</dd></div>
+<div><dt>Last sync</dt><dd id="lastSync">—</dd></div>
+<div><dt>Full refresh</dt><dd id="lastFull">—</dd></div>
+</dl>
+<div class="device-actions"><button disabled id="refreshDevice">Refresh screen</button><button disabled id="reconnectDevice">Reconnect</button></div>
+<p id="deviceHint" role="status"></p>
+</details>
+<a class="budget-link" href="/budget.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m7 10V4m7 15v-7"/></svg>API budget<span>Usage and limits ›</span></a>
+<form id="settings" novalidate>
+<h3>Display settings <span id="saved" role="status"></span></h3>
+<div class="card">
+<div id="basic"></div>
+<label class="row"><span>Weather<small>Show airport weather when idle</small></span><input type="checkbox" name="weatherEnabled" role="switch"></label>
+<label class="row"><span>Flight QR code<small>Link to Flightradar24 on the display and flight card</small></span><input type="checkbox" name="qrEnabled" role="switch"></label>
+<details><summary>Advanced settings</summary><div id="advanced"></div></details>
+</div>
+<div id="warning"></div><div id="problem" role="alert"></div>
+<button id="retry" hidden type="button">Reload</button>
+<button class="primary" id="save" disabled>Save settings</button>
+</form>
+</main>
+<dialog><header><b>E-ink preview</b><button id="close">Close</button></header>
+<a href="/display.png" target="_blank"><img id="screen" alt="Open the full-size Kindle image"></a>
+<a href="/api/current" target="_blank">View JSON</a></dialog>
+</body></html>
